@@ -12,23 +12,19 @@ struct CollectedList: View {
         NavigationView {
             GeometryReader { geometry in
                 ScrollView(showsIndicators: false) {
-                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                        Section {
-                            LabeledRecordsView(labelID: selectedLabelID)
-                                .frame(minHeight: geometry.size.height, alignment: .top)
-                        } header: {
-                            LabelFilterBar(labels: labels, selection: $selectedLabelID)
-                                .padding(.top, 16)
-                                .accessibilityIdentifier("labelFilterBar")
-                        }
-                    }
+                    LabeledRecordsView(labelID: selectedLabelID)
+                        .frame(minHeight: geometry.size.height, alignment: .top)
                 }
                 .accessibilityIdentifier("collectedScrollView")
                 .scrollEdgeEffectStyle(.soft, for: .all)
+                .safeAreaBar(edge: .top) {
+                    LabelFilterBar(labels: labels, selection: $selectedLabelID)
+                        .accessibilityIdentifier("labelFilterBar")
+                }
             }
             .background { FlowingGradientBackground(palette: .collected) }
             .navigationTitle(.collected)
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { isManagingLabels = true } label: {
