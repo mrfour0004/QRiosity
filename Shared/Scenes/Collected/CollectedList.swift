@@ -113,7 +113,7 @@ private struct LabeledRecordsView: View {
                 EmptyStateView(title: "No Labeled Codes", message: "Add labels to a code from its details or History.")
                     .containerRelativeFrame(.vertical)
             } else {
-                LazyVStack(alignment: .leading, spacing: 24) {
+                LazyVStack(alignment: .leading, spacing: 16) {
                     ForEach(records) { record in
                         RecordListItem(record: record)
                     }

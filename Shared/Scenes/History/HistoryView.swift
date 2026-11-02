@@ -35,12 +35,14 @@ struct HistoryView: View {
                     .padding(.bottom, 24)
                 } else {
                     ScrollView(showsIndicators: false) {
-                        LazyVStack(alignment: .leading, spacing: 24) {
-                            ForEach(records, id: \.id) { record in
-                                RecordListItem(record: record)
+                        GlassEffectContainer {
+                            LazyVStack(alignment: .leading, spacing: 16) {
+                                ForEach(records, id: \.id) { record in
+                                    RecordListItem(record: record)
+                                }
                             }
+                            .padding()
                         }
-                        .padding()
                     }
                 }
             }

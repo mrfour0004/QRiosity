@@ -32,31 +32,25 @@ struct CodeLabelBadge: View {
 
 // MARK: - RecordLabelSummary
 
-/// An inline label and overflow count, with all labels available to VoiceOver.
+/// A compact vertical label icon and overflow count, with all labels available to VoiceOver.
 struct RecordLabelSummary: View {
     let labels: [CodeLabel]
 
     var body: some View {
         if let firstLabel = labels.min(by: { $0.creationDate < $1.creationDate }) {
-            HStack(spacing: 5) {
+            VStack(spacing: 2) {
                 Image(systemName: firstLabel.displaySymbolName)
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(firstLabel.isBookmark ? Color.accentColor : Color.secondary)
                     .fixedSize()
 
-                if let title = firstLabel.title {
-                    Text(verbatim: title)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
-
                 if labels.count > 1 {
                     Text("+\(labels.count - 1)", comment: "Number of additional labels on a code record.")
-                        .monospacedDigit()
+                        .font(.caption2.monospacedDigit().weight(.semibold))
+                        .foregroundStyle(.secondary)
                         .fixedSize()
                 }
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
             .accessibilityRepresentation {
                 HStack {
                     Text("Labels")
