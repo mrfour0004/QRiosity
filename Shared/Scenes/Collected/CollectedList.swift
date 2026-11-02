@@ -23,8 +23,7 @@ struct CollectedList: View {
                 }
             }
             .background { FlowingGradientBackground(palette: .collected) }
-            .navigationTitle(.collected)
-            .navigationBarTitleDisplayMode(.inline)
+            .leadingNavigationTitle(.collected)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { isManagingLabels = true } label: {

@@ -49,8 +49,7 @@ struct HistoryView: View {
             .alert("Unable to Save", isPresented: $saveFailed) {
                 Button("OK", role: .cancel) {}
             } message: { Text("Your changes could not be saved. Please try again.") }
-            .navigationTitle("History")
-            .navigationBarTitleDisplayMode(.large)
+            .leadingNavigationTitle("History")
             .scrollEdgeEffectStyle(.soft, for: .all)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
