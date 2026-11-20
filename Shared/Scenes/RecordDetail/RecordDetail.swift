@@ -45,7 +45,7 @@ struct RecordDetail: View {
         let scene = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .first
-        return scene?.coordinateSpace.bounds.size ?? CGSize(width: 393, height: 852)
+        return scene?.effectiveGeometry.coordinateSpace.bounds.size ?? CGSize(width: 393, height: 852)
     }
 
     private var textMetrics: (needsExpansion: Bool, expandedHeight: CGFloat, collapsedTextHeight: CGFloat, expandedTextHeight: CGFloat) {
