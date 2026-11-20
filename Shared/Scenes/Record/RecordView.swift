@@ -7,12 +7,11 @@
 
 import SwiftUI
 
-/// A record row with the same tap, long-press, and label actions in every list.
+/// A record row with the same tap and long-press actions in every list.
 struct RecordListItem: View {
     let record: CodeRecord
 
     @EnvironmentObject private var modalStore: ModalStore
-    @State private var recordBeingLabeled: CodeRecord?
 
     var body: some View {
         HStack(spacing: 0) {
@@ -37,13 +36,8 @@ struct RecordListItem: View {
             } else {
                 RecordView(record: record)
                     .onTapGesture { present(record) }
-                    .contextMenu {
-                        Button("Details", systemImage: "info.circle") { present(record) }
-                        Button("Labels", systemImage: "tag") { recordBeingLabeled = record }
-                    }
             }
         }
-        .sheet(item: $recordBeingLabeled) { record in LabelSelectionView(record: record) }
     }
 
     private func present(_ object: any Equatable) {
