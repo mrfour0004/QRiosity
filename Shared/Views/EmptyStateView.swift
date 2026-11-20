@@ -33,20 +33,16 @@ struct EmptyStateView: View {
     }
 }
 
-struct EmptyStateView_Previews: PreviewProvider {
-    static var previews: some View {
-        Group {
-            EmptyStateView(
-                title: "No records, yet!",
-                message: "Tap the heart icon on any scanned code to add it to your collection."
-            )
-            .previewDisplayName("Collected Empty State")
+#Preview("Collected Empty State") {
+    EmptyStateView(
+        title: "No records, yet!",
+        message: "Tap the heart icon on any scanned code to add it to your collection."
+    )
+}
 
-            EmptyStateView(
-                title: "No Scan History",
-                message: "Start scanning QR codes and barcodes to see your history here."
-            )
-            .previewDisplayName("History Empty State")
-        }
-    }
+#Preview("History Empty State") {
+    EmptyStateView(
+        title: "No Scan History",
+        message: "Start scanning QR codes and barcodes to see your history here."
+    )
 }
