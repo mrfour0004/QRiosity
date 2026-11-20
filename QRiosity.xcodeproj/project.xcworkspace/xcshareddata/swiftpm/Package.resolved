@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mrfour0004/QRious.git",
       "state" : {
-        "revision" : "fdda655346f1b75785bad36231e40704cdc0725a",
-        "version" : "2.1.0"
+        "revision" : "312ea0fcba37d1fea0d0a6a36efcddab29243e9a",
+        "version" : "2.1.1"
       }
     },
     {
