@@ -86,7 +86,7 @@ struct PersistenceController {
                 storeURL = url
             } else {
                 let baseURL = FileManager.default
-                    .containerURL(forSecurityApplicationGroupIdentifier: "group.com.mrfour.test")
+                    .containerURL(forSecurityApplicationGroupIdentifier: "group.com.mrfour.8codereader")
                     ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
                 storeURL = baseURL.appendingPathComponent("CodeReader.sqlite")
             }

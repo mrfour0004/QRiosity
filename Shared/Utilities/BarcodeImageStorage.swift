@@ -18,7 +18,7 @@ final class BarcodeImageStorage {
     // MARK: - Properties
 
     private let fileManager: FileManager
-    private let appGroupIdentifier = "group.com.mrfour.test"
+    private let appGroupIdentifier = "group.com.mrfour.8codereader"
 
     // MARK: - Creating image storage
 
