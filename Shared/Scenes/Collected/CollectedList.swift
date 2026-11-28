@@ -10,17 +10,9 @@ struct CollectedList: View {
 
     var body: some View {
         NavigationView {
-            GeometryReader { geometry in
-                ScrollView(showsIndicators: false) {
-                    LabeledRecordsView(labelID: selectedLabelID)
-                        .frame(minHeight: geometry.size.height, alignment: .top)
-                }
-                .accessibilityIdentifier("collectedScrollView")
-                .scrollEdgeEffectStyle(.soft, for: .all)
-                .safeAreaBar(edge: .top) {
-                    LabelFilterBar(labels: labels, selection: $selectedLabelID)
-                        .accessibilityIdentifier("labelFilterBar")
-                }
+            LabeledRecordsView(labelID: selectedLabelID) {
+                LabelFilterBar(labels: labels, selection: $selectedLabelID)
+                    .accessibilityIdentifier("labelFilterBar")
             }
             .background { FlowingGradientBackground(palette: .collected) }
             .leadingNavigationTitle(.collected)
@@ -89,10 +81,12 @@ private struct LabelFilterButtonStyle: PrimitiveButtonStyle {
 
 // MARK: - LabeledRecordsView
 
-private struct LabeledRecordsView: View {
+private struct LabeledRecordsView<FilterBar: View>: View {
     @Query private var records: [CodeRecord]
+    private let filterBar: FilterBar
 
-    init(labelID: UUID?) {
+    init(labelID: UUID?, @ViewBuilder filterBar: () -> FilterBar) {
+        self.filterBar = filterBar()
         let predicate: Predicate<CodeRecord>
         if let labelID {
             predicate = #Predicate { $0.labels.contains { $0.id == labelID } }
@@ -103,17 +97,27 @@ private struct LabeledRecordsView: View {
     }
 
     var body: some View {
-        GlassEffectContainer {
+        GeometryReader { geometry in
+            ScrollView(showsIndicators: false) {
+                GlassEffectContainer {
+                    LazyVStack(alignment: .leading, spacing: 16) {
+                        ForEach(records) { record in
+                            RecordListItem(record: record)
+                        }
+                    }
+                    .padding()
+                }
+                .frame(minHeight: geometry.size.height, alignment: .top)
+            }
+            .accessibilityIdentifier("collectedScrollView")
+            .scrollEdgeEffectStyle(.soft, for: .all)
+            .safeAreaBar(edge: .top) { filterBar }
+        }
+        // Keep the empty state outside the filter bar's inset so it lines up with History.
+        .background {
             if records.isEmpty {
                 EmptyStateView(title: "No Labeled Codes", message: "Add labels to a code from its details or History.")
-                    .containerRelativeFrame(.vertical)
-            } else {
-                LazyVStack(alignment: .leading, spacing: 16) {
-                    ForEach(records) { record in
-                        RecordListItem(record: record)
-                    }
-                }
-                .padding()
+                    .padding(.bottom, 24)
             }
         }
     }
