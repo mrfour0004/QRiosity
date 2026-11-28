@@ -16,9 +16,16 @@ struct HistoryView: View {
 
     @State private var showingDeleteConfirmation = false
     @State private var saveFailed = false
+    @State private var recordIDWithRevealedActions: CodeRecord.ID?
 
     private func deleteAll() {
         do { try LabelStore.clearHistory(records, in: modelContext) }
+        catch { saveFailed = true }
+    }
+
+    /// Removes a record from History using the same rules as deleting all history.
+    private func delete(_ record: CodeRecord) {
+        do { try LabelStore.clearHistory([record], in: modelContext) }
         catch { saveFailed = true }
     }
 
@@ -35,14 +42,21 @@ struct HistoryView: View {
                     .padding(.bottom, 24)
                 } else {
                     ScrollView(showsIndicators: false) {
-                        GlassEffectContainer {
-                            LazyVStack(alignment: .leading, spacing: 16) {
-                                ForEach(records, id: \.id) { record in
+                        LazyVStack(alignment: .leading, spacing: 16) {
+                            ForEach(records, id: \.id) { record in
+                                SwipeToDeleteRow(
+                                    id: record.id,
+                                    revealedID: $recordIDWithRevealedActions,
+                                    onDelete: { delete(record) }
+                                ) {
                                     RecordListItem(record: record)
                                 }
                             }
-                            .padding()
                         }
+                        .padding()
+                    }
+                    .onScrollPhaseChange { _, phase in
+                        if phase == .interacting { recordIDWithRevealedActions = nil }
                     }
                 }
             }
