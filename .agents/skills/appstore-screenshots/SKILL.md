@@ -26,18 +26,22 @@ scripts/
 
 ## Steps
 
-1. Choose an output folder outside the repo (e.g. the conversation artifact directory), `OUT`.
+1. Choose a temporary working folder outside the repo (e.g. `/tmp/qriosity-shots` or the
+   conversation artifact directory), `OUT`, for raw simulator captures and intermediate HTML.
 2. Capture raw screens (about 3 minutes; seeds data, so it erases app data in that simulator):
    ```sh
    zsh .agents/skills/appstore-screenshots/scripts/capture.sh "$OUT"        # zh and en
    ```
    This writes `$OUT/raw_<lang>/NN-name.png`. Confirm the tests reported `passed` and view a few raw
    images (downscale with `sips -Z 900`) before rendering, in case the UI changed.
-3. Render:
+3. Render and copy the final PNGs into `Screenshots/`:
    ```sh
    python3 .agents/skills/appstore-screenshots/scripts/render.py --raw "$OUT" --out "$OUT"
+   cp "$OUT"/appstore_zh/*.png Screenshots/zh-Hant/
+   cp "$OUT"/appstore_en/*.png Screenshots/en/
    ```
-   Final files: `$OUT/appstore_<lang>/01.png ... 05.png` (no alpha, ready for App Store Connect).
+   Final files: `Screenshots/zh-Hant/01.png ... 05.png` and `Screenshots/en/01.png ... 05.png`
+   (1320x2868, no alpha, ready for App Store Connect).
 4. Review every output image (downscaled) for clipped sheets, wrapped orphan words, and pop-out
    crops that no longer line up.
 5. Verify the repo is unchanged: `git status --short` should show nothing new. `capture.sh` restores
