@@ -41,3 +41,8 @@ QRiosity is a SwiftUI iOS app for scanning, generating, saving, and displaying Q
 - For widget changes, also build the `RecordWidget1DExtension` scheme and check configuration, displayed data, and refresh behavior on an available simulator or device.
 - To run tests, select an installed iOS simulator as the destination. Camera scanning, App Group storage, and widget interaction need appropriate simulator or device checks. State any verification limits in the final report.
 - Before finishing, review the diff and report what changed, what was verified, and what remains unverified.
+
+## App Store Screenshots
+
+- To create or update App Store screenshots, follow `.agents/skills/appstore-screenshots/SKILL.md`. Its scripts
+  seed demo data, capture screens in the simulator, and render the marketing layouts.
