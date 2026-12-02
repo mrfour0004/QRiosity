@@ -12,6 +12,7 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
 
     @EnvironmentObject var modalStore: ModalStore
+    @State private var navigation = AppNavigation.shared
 
     @Query(sort: \CodeRecord.scannedAt, order: .forward)
     private var items: [CodeRecord]
@@ -28,19 +29,22 @@ struct ContentView: View {
     // MARK: - Body
 
     var body: some View {
-        TabView {
-            Tab("Scan", systemImage: "qrcode.viewfinder", role: .prominent) {
+        TabView(selection: $navigation.selectedTab) {
+            Tab("Scan", systemImage: "qrcode.viewfinder", value: .scan, role: .prominent) {
                 ScannerView()
             }
-            Tab(.collected, systemImage: "tray.fill") {
+            Tab(.collected, systemImage: "tray.fill", value: .collected) {
                 CollectedList()
             }
-            Tab("History", systemImage: "rectangle.stack") {
+            Tab("History", systemImage: "rectangle.stack", value: .history) {
                 HistoryView()
             }
 //            Tab("Settings", systemImage: "gearshape") {
 //                Text("Settings")
 //            }
+        }
+        .onChange(of: navigation.scannerResetCount) {
+            modalStore.presentedObject = nil
         }
         .sheet(item: Binding<CodeRecord?>(
             get: { modalStore.presentedObject as? CodeRecord },

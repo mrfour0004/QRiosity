@@ -612,6 +612,16 @@
         }
       }
     },
+    "Open the QR and barcode scanner." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 QR Code 與條碼掃描器。"
+          }
+        }
+      }
+    },
     "Opening Your Codes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -667,6 +677,16 @@
         }
       }
     },
+    "Quickly open the QR and barcode scanner." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速開啟 QR Code 與條碼掃描器。"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "zh-Hant" : {
@@ -683,6 +703,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "掃描"
+          }
+        }
+      }
+    },
+    "Scan Code" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掃描條碼"
           }
         }
       }

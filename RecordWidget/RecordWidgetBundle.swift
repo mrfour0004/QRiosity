@@ -15,5 +15,6 @@ struct RecordWidgetBundle: WidgetBundle {
     var body: some Widget {
         RecordWidget2D()
         RecordWidget1D()
+        OpenScannerControl()
     }
 }

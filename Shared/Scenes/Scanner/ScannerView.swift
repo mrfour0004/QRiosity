@@ -18,6 +18,7 @@ struct ScannerView: View {
     @State private var isVisible = false
     @State private var isProcessingCapture = false
     @State private var captureTask: Task<Void, Never>?
+    @State private var navigation = AppNavigation.shared
 
     private var shouldRunSession: Bool {
         isVisible && scenePhase == .active && presentedRecord == nil && !isProcessingCapture
@@ -50,6 +51,9 @@ struct ScannerView: View {
             }
             .sensoryFeedback(trigger: presentedRecord) {
                 presentedRecord == nil ? nil : .success
+            }
+            .onChange(of: navigation.scannerResetCount) {
+                presentedRecord = nil
             }
     }
 

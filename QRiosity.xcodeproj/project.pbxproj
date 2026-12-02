@@ -81,6 +81,7 @@
 				"Extension/Font+.swift",
 				"Extension/String+.swift",
 				"Extension/String+CommonCrypto.swift",
+				Intents/OpenScannerIntent.swift,
 				Models/CodeLabel.swift,
 				Models/CodeRecord.swift,
 				Models/LabelSymbol.swift,
