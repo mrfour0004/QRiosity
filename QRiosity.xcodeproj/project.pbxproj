@@ -10,6 +10,7 @@
 		5E47417B26E484DD00A964F8 /* QRious in Frameworks */ = {isa = PBXBuildFile; productRef = 5E47417A26E484DD00A964F8 /* QRious */; };
 		5EDBC6E6306AC3CB0026ED68 /* BarGlyph in Frameworks */ = {isa = PBXBuildFile; productRef = 5EDBC6E5306AC3CB0026ED68 /* BarGlyph */; };
 		5EDBC6EB306ACC0B0026ED68 /* BarGlyph in Frameworks */ = {isa = PBXBuildFile; productRef = 5EDBC6EA306ACC0B0026ED68 /* BarGlyph */; };
+		5EDEFA033070000100000001 /* Dew in Frameworks */ = {isa = PBXBuildFile; productRef = 5EDEFA023070000100000001 /* Dew */; };
 		9E4E153C2E98239B005C9B85 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E4E15052E981D5F005C9B85 /* WidgetKit.framework */; };
 		9E4E153D2E98239B005C9B85 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E4E15072E981D5F005C9B85 /* SwiftUI.framework */; };
 		9E4E154A2E98239C005C9B85 /* RecordWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E4E153B2E98239B005C9B85 /* RecordWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -156,6 +157,7 @@
 				9EEF95322E8042760044089F /* SwiftUINavigation in Frameworks */,
 				9EEF95302E8042760044089F /* SwiftNavigation in Frameworks */,
 				5EDBC6E6306AC3CB0026ED68 /* BarGlyph in Frameworks */,
+				5EDEFA033070000100000001 /* Dew in Frameworks */,
 				5E47417B26E484DD00A964F8 /* QRious in Frameworks */,
 				9EEF95382E8049810044089F /* Kanna in Frameworks */,
 			);
@@ -243,6 +245,7 @@
 				9EEF95342E80483C0044089F /* Alamofire */,
 				9EEF95372E8049810044089F /* Kanna */,
 				5EDBC6E5306AC3CB0026ED68 /* BarGlyph */,
+				5EDEFA023070000100000001 /* Dew */,
 			);
 			productName = QRiosity;
 			productReference = 9E7B82E32E5B64380026588F /* QRiosity.app */;
@@ -354,6 +357,7 @@
 				9EEF95332E80483C0044089F /* XCRemoteSwiftPackageReference "Alamofire" */,
 				9EEF95362E8049810044089F /* XCRemoteSwiftPackageReference "Kanna" */,
 				5EDBC6E4306AC3CB0026ED68 /* XCRemoteSwiftPackageReference "BarGlyph" */,
+				5EDEFA013070000100000001 /* XCLocalSwiftPackageReference "LocalPackages/Dew" */,
 			);
 			productRefGroup = 5E5D23B024FEA95B00124551;
 			projectDirPath = "";
@@ -598,7 +602,7 @@
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -624,7 +628,7 @@
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -642,7 +646,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mrfour.QRiosityTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QRiosity.app/QRiosity";
 			};
 			name = Debug;
@@ -661,7 +665,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mrfour.QRiosityTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QRiosity.app/QRiosity";
 			};
 			name = Release;
@@ -679,7 +683,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mrfour.QRiosityUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = QRiosity;
 			};
 			name = Debug;
@@ -697,7 +701,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mrfour.QRiosityUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = QRiosity;
 			};
 			name = Release;
@@ -737,7 +741,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -775,7 +779,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -828,6 +832,13 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5EDEFA013070000100000001 /* XCLocalSwiftPackageReference "LocalPackages/Dew" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = LocalPackages/Dew;
+		};
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
 		5E47417926E4836F00A964F8 /* XCRemoteSwiftPackageReference "QRious" */ = {
@@ -895,6 +906,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 5EDBC6E4306AC3CB0026ED68 /* XCRemoteSwiftPackageReference "BarGlyph" */;
 			productName = BarGlyph;
+		};
+		5EDEFA023070000100000001 /* Dew */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EDEFA013070000100000001 /* XCLocalSwiftPackageReference "LocalPackages/Dew" */;
+			productName = Dew;
 		};
 		9EEF952F2E8042760044089F /* SwiftNavigation */ = {
 			isa = XCSwiftPackageProductDependency;
