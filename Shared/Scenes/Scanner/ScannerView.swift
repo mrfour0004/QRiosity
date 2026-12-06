@@ -6,13 +6,17 @@
 //
 
 import AVFoundation
+import Dew
 import QRious
 import SwiftData
 import SwiftUI
 
 struct ScannerView: View {
+    var isSuppressed = false
+
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isDewTabSelected) private var isTabSelected
 
     @State private var presentedRecord: CodeRecord?
     @State private var isVisible = false
@@ -21,7 +25,8 @@ struct ScannerView: View {
     @State private var navigation = AppNavigation.shared
 
     private var shouldRunSession: Bool {
-        isVisible && scenePhase == .active && presentedRecord == nil && !isProcessingCapture
+        isVisible && isTabSelected && !isSuppressed && scenePhase == .active
+            && presentedRecord == nil && !isProcessingCapture
     }
 
     var body: some View {
@@ -54,6 +59,11 @@ struct ScannerView: View {
             }
             .onChange(of: navigation.scannerResetCount) {
                 presentedRecord = nil
+            }
+            .onChange(of: isTabSelected) {
+                if !isTabSelected {
+                    captureTask?.cancel()
+                }
             }
     }
 

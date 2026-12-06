@@ -5,6 +5,7 @@
 //  Created by mrfour on 2020/9/2.
 //
 
+import Dew
 import SwiftData
 import SwiftUI
 
@@ -13,38 +14,56 @@ struct ContentView: View {
 
     @EnvironmentObject var modalStore: ModalStore
     @State private var navigation = AppNavigation.shared
+    @State private var isCreatingCode = false
 
     @Query(sort: \CodeRecord.scannedAt, order: .forward)
     private var items: [CodeRecord]
 
-    // MARK: - Initializers
-
-    init() {
-        let appearance = UITabBar.appearance()
-        // will set in in the future
-        appearance.barTintColor = nil
-        appearance.unselectedItemTintColor = nil
-    }
-
     // MARK: - Body
 
     var body: some View {
-        TabView(selection: $navigation.selectedTab) {
-            Tab("Scan", systemImage: "qrcode.viewfinder", value: .scan, role: .prominent) {
-                ScannerView()
-            }
-            Tab(.collected, systemImage: "tray.fill", value: .collected) {
+        DewTabView(selection: $navigation.selectedTab) {
+            DewTab(.collected, systemImage: "tray.fill", value: AppNavigation.Tab.collected) {
                 CollectedList()
             }
-            Tab("History", systemImage: "rectangle.stack", value: .history) {
+            DewTab("History", systemImage: "rectangle.stack", value: AppNavigation.Tab.history) {
                 HistoryView()
             }
-//            Tab("Settings", systemImage: "gearshape") {
-//                Text("Settings")
-//            }
+            DewTab(
+                "Scan",
+                systemImage: "qrcode.viewfinder",
+                value: AppNavigation.Tab.scan,
+                role: .prominent
+            ) {
+                ScannerView(isSuppressed: isCreatingCode || modalStore.isPresenting)
+            } accessory: {
+                DewTabAccessory("Create Code", systemImage: "plus") {
+                    isCreatingCode = true
+                }
+            }
+            .dynamicBackdrop()
         }
         .onChange(of: navigation.scannerResetCount) {
             modalStore.presentedObject = nil
+            isCreatingCode = false
+        }
+        .sheet(isPresented: $isCreatingCode) {
+            NavigationStack {
+                Color.clear
+                    .navigationTitle("Create Code")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel") {
+                                isCreatingCode = false
+                            }
+                        }
+                    }
+            }
+            .presentationDetents([.medium, .large])
+            .presentationBackground {
+                FlowingGradientBackground(palette: .detail)
+            }
         }
         .sheet(item: Binding<CodeRecord?>(
             get: { modalStore.presentedObject as? CodeRecord },

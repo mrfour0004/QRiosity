@@ -1,3 +1,4 @@
+import Dew
 import SwiftUI
 
 /// Diffuse color fields keep motion behind the content, without animating the list itself.
@@ -30,6 +31,7 @@ struct FlowingGradientBackground: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isDewTabSelected) private var isTabSelected
     @State private var isVisible = false
 
     private var isDark: Bool { colorScheme == .dark }
@@ -38,7 +40,7 @@ struct FlowingGradientBackground: View {
         GeometryReader { geometry in
             TimelineView(.animation(
                 minimumInterval: 1.0 / 30,
-                paused: reduceMotion || !isVisible || scenePhase != .active
+                paused: reduceMotion || !isVisible || !isTabSelected || scenePhase != .active
             )) { context in
                 let time = reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
                 let colors = palette.colors
