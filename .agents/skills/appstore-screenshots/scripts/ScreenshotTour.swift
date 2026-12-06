@@ -23,7 +23,7 @@ final class ScreenshotTour: XCTestCase {
         app.launch()
         sleep(2)
 
-        let tabs = app.tabBars.firstMatch
+        let tabs = app.otherElements["dewTabBar"]
         snap("00-launch")
 
         tabs.buttons[t("History", "紀錄")].tap()

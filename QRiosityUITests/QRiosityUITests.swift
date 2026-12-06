@@ -56,7 +56,8 @@ final class LabelManagementUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        let collection = app.tabBars.buttons["Collected"]
+        let tabBar = app.otherElements["dewTabBar"]
+        let collection = tabBar.buttons["Collected"]
         XCTAssertTrue(collection.waitForExistence(timeout: 15), app.debugDescription)
         collection.tap()
         app.buttons["Manage Labels"].tap()
@@ -126,7 +127,8 @@ final class LabelManagementUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"]
         app.launch()
-        let collection = app.tabBars.buttons["收藏"]
+        let tabBar = app.otherElements["dewTabBar"]
+        let collection = tabBar.buttons["收藏"]
         XCTAssertTrue(collection.waitForExistence(timeout: 15), app.debugDescription)
         collection.tap()
         app.buttons["管理標籤"].tap()
@@ -161,7 +163,8 @@ final class LabelManagementUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        let collection = app.tabBars.buttons["Collected"]
+        let tabBar = app.otherElements["dewTabBar"]
+        let collection = tabBar.buttons["Collected"]
         XCTAssertTrue(collection.waitForExistence(timeout: 15))
         collection.tap()
         let title = app.navigationBars["Collected"].staticTexts["Collected"].firstMatch
@@ -200,6 +203,75 @@ final class LabelManagementUITests: XCTestCase {
             predicate: NSPredicate { _, _ in navigationBar.frame.height >= expandedHeight - 1 }, object: nil
         )
         XCTAssertEqual(XCTWaiter.wait(for: [expanded], timeout: 5), .completed)
+    }
+
+    func testCreateCodeAccessoryBudsAboveScanTab() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"]
+        app.launch()
+
+        let tabBar = app.otherElements["dewTabBar"]
+        let scanButton = tabBar.buttons["掃描"]
+        let createButton = tabBar.buttons["建立條碼"]
+        let collectedButton = tabBar.buttons["收藏"]
+        let historyButton = tabBar.buttons["紀錄"]
+
+        XCTAssertTrue(scanButton.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(scanButton.isSelected)
+        XCTAssertTrue(createButton.exists)
+        XCTAssertEqual(createButton.frame.midX, scanButton.frame.midX, accuracy: 2)
+        XCTAssertLessThan(createButton.frame.maxY, scanButton.frame.minY)
+        // Verify compact .fitted sizing leaves open space between standard capsule and Scan button.
+        XCTAssertLessThan(historyButton.frame.maxX, scanButton.frame.minX - 60)
+
+        let scanShot = XCTAttachment(screenshot: app.screenshot())
+        scanShot.name = "Scan tab with budding Create Code button"
+        scanShot.lifetime = .keepAlways
+        add(scanShot)
+
+        collectedButton.tap()
+        let accessoryHidden = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in !createButton.exists },
+            object: nil
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [accessoryHidden], timeout: 3), .completed)
+        XCTAssertTrue(collectedButton.isSelected)
+
+        let collectedShot = XCTAttachment(screenshot: app.screenshot())
+        collectedShot.name = "Collected tab without Create Code button"
+        collectedShot.lifetime = .keepAlways
+        add(collectedShot)
+
+        // Tap switching between standard tabs should bloom and settle back into the resting pill.
+        historyButton.tap()
+        XCTAssertTrue(historyButton.isSelected)
+        XCTAssertTrue(app.navigationBars["紀錄"].waitForExistence(timeout: 3))
+
+        collectedButton.tap()
+        XCTAssertTrue(collectedButton.isSelected)
+
+        // Scrubbing drag from Collected across to History switches the active tab.
+        collectedButton.press(
+            forDuration: 0.2,
+            thenDragTo: historyButton,
+            withVelocity: .slow,
+            thenHoldForDuration: 0.25
+        )
+        XCTAssertTrue(historyButton.isSelected)
+        XCTAssertTrue(app.navigationBars["紀錄"].waitForExistence(timeout: 3))
+
+        scanButton.tap()
+        XCTAssertTrue(createButton.waitForExistence(timeout: 3))
+        createButton.tap()
+        XCTAssertTrue(app.navigationBars["建立條碼"].waitForExistence(timeout: 5))
+
+        let sheetShot = XCTAttachment(screenshot: app.screenshot())
+        sheetShot.name = "Create Code sheet presented"
+        sheetShot.lifetime = .keepAlways
+        add(sheetShot)
+
+        app.buttons["取消"].tap()
+        XCTAssertTrue(scanButton.isHittable)
     }
 
 }

@@ -12,6 +12,8 @@ struct QRiosityApp: App {
     let barcodeImageStorage = BarcodeImageStorage.shared
     @StateObject var modalStore = ModalStore()
 
+    let menis = ""
+
     var body: some Scene {
         WindowGroup {
             StoreRootView()

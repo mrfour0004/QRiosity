@@ -200,6 +200,22 @@
         }
       }
     },
+    "Create Code" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Code"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立條碼"
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "zh-Hant" : {
