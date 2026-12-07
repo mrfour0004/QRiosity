@@ -15,6 +15,7 @@ struct ContentView: View {
     @EnvironmentObject var modalStore: ModalStore
     @State private var navigation = AppNavigation.shared
     @State private var isCreatingCode = false
+    @State private var newlyCreatedRecord: CodeRecord?
 
     @Query(sort: \CodeRecord.scannedAt, order: .forward)
     private var items: [CodeRecord]
@@ -47,22 +48,18 @@ struct ContentView: View {
             modalStore.presentedObject = nil
             isCreatingCode = false
         }
-        .sheet(isPresented: $isCreatingCode) {
-            NavigationStack {
-                Color.clear
-                    .navigationTitle("Create Code")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") {
-                                isCreatingCode = false
-                            }
-                        }
-                    }
+        .sheet(
+            isPresented: $isCreatingCode,
+            onDismiss: {
+                if let record = newlyCreatedRecord {
+                    newlyCreatedRecord = nil
+                    navigation.selectedTab = record.hasLabels ? .collected : .history
+                    modalStore.presentedObject = record
+                }
             }
-            .presentationDetents([.medium, .large])
-            .presentationBackground {
-                FlowingGradientBackground(palette: .detail)
+        ) {
+            CreateCodeView { record in
+                newlyCreatedRecord = record
             }
         }
         .sheet(item: Binding<CodeRecord?>(
