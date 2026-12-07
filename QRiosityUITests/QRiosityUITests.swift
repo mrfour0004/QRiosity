@@ -274,4 +274,84 @@ final class LabelManagementUITests: XCTestCase {
         XCTAssertTrue(scanButton.isHittable)
     }
 
+    func testManualCreateCodeValidationAndSave() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"]
+        app.launch()
+
+        let tabBar = app.otherElements["dewTabBar"]
+        let createButton = tabBar.buttons["建立條碼"]
+        let collectedButton = tabBar.buttons["收藏"]
+
+        XCTAssertTrue(createButton.waitForExistence(timeout: 15), app.debugDescription)
+        createButton.tap()
+        XCTAssertTrue(app.navigationBars["建立條碼"].waitForExistence(timeout: 5))
+
+        let saveButton = app.buttons["saveCreatedCode"]
+        XCTAssertTrue(saveButton.exists)
+        XCTAssertFalse(saveButton.isEnabled)
+
+        // Switching to Code 39 and typing non-Code39 characters should show encoding error.
+        let code39Button = app.buttons["barcodeType-org.iso.Code39"]
+        XCTAssertTrue(code39Button.exists)
+        code39Button.tap()
+
+        let contentField = app.textViews["createCodeContent"].exists
+            ? app.textViews["createCodeContent"]
+            : app.textFields["createCodeContent"]
+        XCTAssertTrue(contentField.waitForExistence(timeout: 5))
+        contentField.tap()
+        contentField.typeText("hello@world!")
+
+        XCTAssertTrue(app.otherElements["createCodePreview"].waitForExistence(timeout: 3))
+        let errorAppeared = app.staticTexts["內容無法以 Code 39 編碼"].waitForExistence(timeout: 3)
+            || app.otherElements["createCodeEncodingError"].waitForExistence(timeout: 1)
+        XCTAssertTrue(errorAppeared, app.debugDescription)
+        XCTAssertFalse(saveButton.isEnabled)
+
+        // Switching to QR Code makes the same content valid and enables Save.
+        app.buttons["barcodeType-org.iso.QRCode"].tap()
+        let saveEnabled = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in saveButton.isEnabled },
+            object: nil
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [saveEnabled], timeout: 5), .completed)
+
+        let title = "Manual " + UUID().uuidString.prefix(6)
+        let titleField = app.textFields["createCodeTitle"]
+        XCTAssertTrue(titleField.exists)
+        titleField.tap()
+        titleField.typeText(title)
+
+        let dismissKeyboardButton = app.buttons["dismissCreateCodeKeyboard"]
+        if dismissKeyboardButton.exists && dismissKeyboardButton.isHittable {
+            dismissKeyboardButton.tap()
+        } else {
+            app.swipeUp()
+        }
+
+        if !saveButton.isHittable {
+            app.swipeUp()
+        }
+        saveButton.tap()
+
+        // Newly created record opens in RecordDetail with the custom title.
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5), app.debugDescription)
+
+        // Dismiss RecordDetail and verify we landed on Collected (via default Bookmark label)
+        // with the saved record visible.
+        let closeButton = app.buttons["xmark"].exists
+            ? app.buttons["xmark"]
+            : app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Close' OR label CONTAINS '關閉'")).firstMatch
+        if closeButton.exists {
+            closeButton.tap()
+        } else {
+            app.swipeDown()
+        }
+
+        XCTAssertTrue(collectedButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(collectedButton.isSelected)
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5), app.debugDescription)
+    }
+
 }
