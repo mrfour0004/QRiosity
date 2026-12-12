@@ -147,6 +147,13 @@ struct CreateCodeView: View {
                     }
                     .scrollDismissesKeyboard(.interactively)
                     .scrollEdgeEffectStyle(.soft, for: .all)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if focusedField != nil {
+                            keyboardAccessoryBar
+                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                        }
+                    }
+                    .animation(.snappy(duration: 0.25), value: focusedField)
                     .onChange(of: focusedField) { _, field in
                         guard let field else { return }
                         Task { @MainActor in
@@ -168,33 +175,6 @@ struct CreateCodeView: View {
                         Label("Cancel", systemImage: "xmark")
                             .labelStyle(.iconOnly)
                     }
-                }
-                ToolbarItemGroup(placement: .keyboard) {
-                    if focusedField == .content {
-                        Button {
-                            pasteFromClipboard()
-                        } label: {
-                            Label("Paste", systemImage: "doc.on.clipboard")
-                        }
-                        .accessibilityIdentifier("pasteCodeContent")
-                    }
-
-                    Spacer()
-
-                    if focusedField == .content {
-                        Button {
-                            focusedField = .title
-                        } label: {
-                            Image(systemName: "chevron.down")
-                        }
-                        .accessibilityLabel("Title")
-                    }
-
-                    Button("Done") {
-                        focusedField = nil
-                    }
-                    .fontWeight(.semibold)
-                    .accessibilityIdentifier("dismissCreateCodeKeyboard")
                 }
             }
         }
@@ -449,6 +429,45 @@ struct CreateCodeView: View {
         .disabled(!canSave)
         .padding(.top, 4)
         .accessibilityIdentifier("saveCreatedCode")
+    }
+
+    private var keyboardAccessoryBar: some View {
+        GlassEffectContainer(spacing: 8) {
+            HStack(spacing: 8) {
+                if focusedField == .content {
+                    Button {
+                        pasteFromClipboard()
+                    } label: {
+                        Label("Paste", systemImage: "doc.on.clipboard")
+                    }
+                    .buttonStyle(.glass)
+                    .accessibilityIdentifier("pasteCodeContent")
+                }
+
+                Spacer()
+
+                if focusedField == .content {
+                    Button {
+                        focusedField = .title
+                    } label: {
+                        Image(systemName: "chevron.down")
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .accessibilityLabel("Title")
+                }
+
+                Button("Done") {
+                    focusedField = nil
+                }
+                .fontWeight(.semibold)
+                .buttonStyle(.glass)
+                .accessibilityIdentifier("dismissCreateCodeKeyboard")
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+        .padding(.bottom, 10)
     }
 
     // MARK: - Actions
